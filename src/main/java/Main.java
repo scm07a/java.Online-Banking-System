@@ -19,27 +19,35 @@ void main() {
         }
         switch (choice) {
             case 1:
+                ConsoleUtils.clearScreen();
                 BankingService.createCustomer();
                 break;
-            // case 2:
-            //     BankingService.createAccount();
-            //     break;
-            // case 3:
-            //     BankingService.deposit_cust();
-            //     break;
-            // case 4:
-            //     BankingService.withdraw_cust();
-            //     break;
-            // case 5:
-            //     BankingService.viewAccs();
-            //     break;
-            // case 6:
-            //     BankingService.viewCustInfo();
-            //     break;
-            // case 7:
-            //     BankingService.transHistory();
-            //     break;
+            case 2:
+                ConsoleUtils.clearScreen();
+                BankingService.createAccount();
+                break;
+            case 3:
+                ConsoleUtils.clearScreen();
+                BankingService.deposit_cust();
+                break;
+            case 4:
+                ConsoleUtils.clearScreen();
+                BankingService.withdraw_cust();
+                break;
+            case 5:
+                ConsoleUtils.clearScreen();
+                BankingService.viewAccs();
+                break;
+            case 6:
+                ConsoleUtils.clearScreen();
+                BankingService.viewCustInfo();
+                break;
+            case 7:
+                ConsoleUtils.clearScreen();
+                BankingService.transHistory();
+                break;
             case 0:
+                ConsoleUtils.clearScreen();
                 // if (BankingService.checkExit()) isRunning = false;
                 isRunning = false;
                 break;

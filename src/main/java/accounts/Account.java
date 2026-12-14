@@ -1,17 +1,17 @@
 package accounts;
 
-import java.math.BigDecimal;
 
 protected abstract class Account{
-    protected BigDecimal balance;
+    private double balance;
     private int id;
     private static int nextID=1;
     protected Account(){
         balance = 0;
         id=nextID++;
     }
-    public BigDecimal getBalance() {return balance;}
+    public double getBalance() {return balance;}
+    public void setBalance(double balance){this.balance=balance;}
     public int getID() {return id;}
-    public abstract void deposit(BigDecimal val);
-    public abstract void withdraw(BigDecimal val);
+    public abstract void deposit(double val);
+    public abstract void withdraw(double val);
 }
