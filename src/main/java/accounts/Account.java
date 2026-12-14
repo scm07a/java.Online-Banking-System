@@ -10,7 +10,7 @@ protected abstract class Account{
         id=nextID++;
     }
     public double getBalance() {return balance;}
-    public void setBalance(double balance){this.balance=balance;}
+    protected void setBalance(double balance){this.balance=balance;}
     public int getID() {return id;}
     public abstract void deposit(double val);
     public abstract void withdraw(double val);

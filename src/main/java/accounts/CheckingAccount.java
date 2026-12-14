@@ -3,26 +3,27 @@ import utils.ConsoleUtils;
 
 public class CheckingAccount extends Account {
     //Egp Currency
-    private long maxlimit = 10000000;
-    private int minlimit = 0;
-    private int min_dep_lim = 1;
-    private int min_with_lim = 1;
-    private long max_with_lim = 500000;
-    private long max_dep_lim = 500000;
+    private long MAX_LIMIT = 10_000_000L;
+    private static final long MAX_WITH_LIM = 500_000L;
+    private static final long MAX_DEP_LIM = 500_000L;
+    private static final int MIN_LIMIT = 0;
+    private int MIN_DEP_LIM = 1;
+    private static final int MIN_WITH_LIM = 1;
+
     public CheckingAccount() {super();}
 
     public void deposit(double val){
-        if((getBalance()+val)>maxlimit){
+        if((getBalance()+val)>MAX_LIMIT){
             IO.println("You've reached the max limit (10M EGP) in your account");
             ConsoleUtils.enterContinue();
             return;
         }
-        if(val>max_dep_lim){
+        if(val>MAX_DEP_LIM){
             IO.println("Maximum Limit Per Deposit is 500K EGP");
             ConsoleUtils.enterContinue();
             return;
         }
-        if(val<min_dep_lim){
+        if(val<MIN_DEP_LIM){
             IO.println("Minimum Deposit Limit Is 1 EGP");
             ConsoleUtils.enterContinue();
             return;
@@ -30,19 +31,21 @@ public class CheckingAccount extends Account {
         setBalance(val+getBalance());
     }
 
-    public abstract void withdraw(double val){
-        if (val>max_with_lim){
+    public void withdraw(double val){
+        if (val>MAX_WITH_LIM){
             IO.println("Maximum Limit Per Withdrawal is 500K EGP");
             ConsoleUtils.enterContinue();
             return;
         }
-        if((getBalance()-val)<minlimit){
+        if((getBalance()-val)<MIN_LIMIT){
             IO.println("Insufficent funds in the account");
             ConsoleUtils.enterContinue();
             return;
         }
-        if (val<min_with_lim){
+        if (val<MIN_WITH_LIM){
             IO.println("Minimum Withdrawal is 1 EGP");
+            ConsoleUtils.enterContinue();
+            return;
         }
     }
 }
