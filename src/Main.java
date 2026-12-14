@@ -1,5 +1,6 @@
 void main(){
-    while (true){
+    boolean isRunning = true;
+    while (isRunning){
         IO.println("\n       ============= Online Banking System =============\n");
         IO.println("  Customer Count: "+'\n');
         IO.println("        1.Create New Customer.       2.Create Bank Account.");
@@ -30,8 +31,11 @@ void main(){
             case 7:
                 BankingService.transHistory();
                 break;
-            case 8:
-                BankingService.checkExit();
+            case 0:
+                if(BankingService.checkExit()) isRunning=false;
+                break;
+            default:
+                IO.println("Invalid Input Try Again");
                 break;
         }
     }
