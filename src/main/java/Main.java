@@ -4,7 +4,7 @@ void main() {
     while (isRunning) {
         ConsoleUtils.clearScreen();
         IO.println("\n       ============= Online Banking System =============\n");
-        IO.println("  Customer Count: " + '\n');
+        IO.println("  Customer Count: "+Customer.getCount()+'\n');
         IO.println("        1.Create New Customer.       2.Create Bank Account.");
         IO.println("        3.Deposit.                   4.Withdraw.");
         IO.println("        5.View Accounts.             6.View Customer Information.");
