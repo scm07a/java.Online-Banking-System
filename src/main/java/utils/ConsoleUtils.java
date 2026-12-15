@@ -6,7 +6,7 @@ public class ConsoleUtils {
         Thread.sleep(1000);
     }
     public static void clearScreen(){
-        IO.print("\033[H\033[2J");
+        IO.println("\033[H\033[2J");
     }
     public static void enterContinue(){
         IO.print("Press Enter To Return To Main Menu...");

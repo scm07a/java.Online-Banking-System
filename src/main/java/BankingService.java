@@ -8,9 +8,10 @@ public class BankingService {
         customers.add(new Customer(name));
     }
     public static void createAccount(){
+        int target = 0;
         while (true){
             try{
-                int target = Integer.parseInt(IO.readln("Enter Customer ID: ");)
+                target = Integer.parseInt(IO.readln("Enter Customer ID: "));
             }
             catch(NumberFormatException e){
                 IO.println("Invalid ID Try Again");
@@ -18,9 +19,16 @@ public class BankingService {
             }
 
             Customer found = findCustomer(target);
+
+            if(found==null){
+                IO.println("The Customer Doesn't Exist");
+                return;
+            }
+
             IO.println("1. Checking Account.       2.Savings Account.");
+            int choice;
             try{
-                int choice = Integer.parseInt(IO.readln("What type of account do you want to open? : "));
+                choice = Integer.parseInt(IO.readln("What type of account do you want to open? : "));
             }
             catch(NumberFormatException e){IO.println("Invalid Choice Try Again"); continue;}
 
@@ -39,12 +47,21 @@ public class BankingService {
         }
     }
 
-    boolean checkExit(){
-        String choice = IO.readln("Are You Sure You Want To Exit? (Y/n): ").strip().trim().toLowerCase();
-        if(choice.contains(y)) return true;
-        return false;
+    public static void customerDeposit(){
+
     }
 
+    public static boolean checkExit(){
+        while (true){
+        String choice = IO.readln("Are You Sure You Want To Exit? (Y/n): ").strip().trim().toLowerCase();
+        if(choice.contains("y")) return true;
+        else if(choice.contains("n")) return false;
+        else{
+            IO.println("Invalid Choice Try Again");
+        }
+        }
+    }
+    
     private static Customer findCustomer(int target){
         int left=0 , right=customers.size()-1;
         while(left<=right){
@@ -54,6 +71,7 @@ public class BankingService {
             else if (target>current.getCustomerID()) left=mid+1;
             else right = mid-1;
         }
+        return null;
     }
-    return null;
+    
 }

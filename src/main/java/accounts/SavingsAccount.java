@@ -3,29 +3,29 @@ package accounts;
 import utils.ConsoleUtils;
 
 public class SavingsAccount extends Account {
-    private static final long maxlimit = 1_000_000L;
-    private static final long max_dep_lim = 100_000L;
-    private static final long max_with_lim = 100_000L;
-    private static final int minlimit = 500;
-    private static final int min_dep_lim = 1;
-    private static final int min_with_lim = 1;
+    private static final long MAX_LIMIT = 1_000_000L;
+    private static final long MAX_DEP_LIM = 100_000L;
+    private static final long MAX_WITH_LIM = 100_000L;
+    private static final int MIN_LIMIT = 500;
+    private static final int MIN_DEP_LIM = 1;
+    private static final int MIN_WITH_LIM = 1;
 
     public SavingsAccount(){
         super();
     }
 
     public void deposit(double val){
-        if((getBalance()+val)>maxlimit){
+        if((getBalance()+val)>MAX_LIMIT){
             IO.println("You've reached the max limit (1M EGP) in your account");
             ConsoleUtils.enterContinue();
             return;
         }
-        if(val>max_dep_lim){
+        if(val>MAX_DEP_LIM){
             IO.println("Maximum Limit Per Deposit is 100K EGP");
             ConsoleUtils.enterContinue();
             return;
         }
-        if(val<min_dep_lim){
+        if(val<MIN_DEP_LIM){
             IO.println("Minimum Deposit Limit Is 1 EGP");
             ConsoleUtils.enterContinue();
             return;
@@ -34,17 +34,17 @@ public class SavingsAccount extends Account {
     }
 
     public void withdraw(double val){
-        if (val>max_with_lim){
+        if (val>MAX_WITH_LIM){
             IO.println("Maximum Limit Per Withdrawal is 100K EGP");
             ConsoleUtils.enterContinue();
             return;
         }
-        if((getBalance()-val)<minlimit){
+        if((getBalance()-val)<MIN_LIMIT){
             IO.println("Insufficent funds in the account");
             ConsoleUtils.enterContinue();
             return;
         }
-        if (val<min_with_lim){
+        if (val<MIN_WITH_LIM){
             IO.println("Minimum Withdrawal is 1 EGP");
             ConsoleUtils.enterContinue();
             return;

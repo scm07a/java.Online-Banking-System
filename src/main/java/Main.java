@@ -1,21 +1,22 @@
 import utils.ConsoleUtils;
-void main() throws InterruptedException {
+void main() throws InterruptedException{
     boolean isRunning = true;
     while (isRunning) {
         ConsoleUtils.clearScreen();
-        IO.println("\n       ============= Online Banking System =============\n");
+        IO.println("       ============= Online Banking System =============\n");
         IO.println("  Customer Count: "+Customer.getCount()+'\n');
         IO.println("        1.Create New Customer.       2.Create Bank Account.");
         IO.println("        3.Deposit.                   4.Withdraw.");
         IO.println("        5.View Accounts.             6.View Customer Information.");
         IO.println("        7.View Transaction History.  0.Exit.");
+        int choice;
         try {
-            int choice = Integer.parseInt(IO.readln("Choice: "));
+            choice = Integer.parseInt(IO.readln("Choice: "));
         } catch (NumberFormatException e) {
             IO.println("Invalid syntax, try again");
             continue;
         }
-        switch (choice) {
+        switch (choice){
             case 1:
                 ConsoleUtils.clearScreen();
                 BankingService.createCustomer();
@@ -52,7 +53,6 @@ void main() throws InterruptedException {
             case 0:
                 ConsoleUtils.clearScreen();
                 if (BankingService.checkExit()) isRunning = false;
-                isRunning = false;
                 break;
             default:
                 IO.println("Invalid Input Try Again");

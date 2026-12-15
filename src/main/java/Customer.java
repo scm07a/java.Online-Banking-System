@@ -10,12 +10,6 @@ public class Customer {
     private Vector <Account> accounts;
     private String name;
 
-    public Customer(){
-        name="null";
-        id=++customer_count;
-        accounts = new Vector<>();
-    }
-
     public Customer(String name){
         this.name=name;
         id=++customer_count;
