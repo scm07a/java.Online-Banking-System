@@ -24,27 +24,33 @@ void main() {
                 break;
             case 2:
                 ConsoleUtils.clearScreen();
-                BankingService.createAccount();
+                ConsoleUtils.comingSoon();
+                // BankingService.createAccount();
                 break;
             case 3:
                 ConsoleUtils.clearScreen();
-                BankingService.deposit_cust();
+                ConsoleUtils.comingSoon();
+                // BankingService.deposit_cust();
                 break;
             case 4:
                 ConsoleUtils.clearScreen();
-                BankingService.withdraw_cust();
+                ConsoleUtils.comingSoon();
+                // BankingService.withdraw_cust();
                 break;
             case 5:
                 ConsoleUtils.clearScreen();
-                BankingService.viewAccs();
+                ConsoleUtils.comingSoon();
+                // BankingService.viewAccs();
                 break;
             case 6:
                 ConsoleUtils.clearScreen();
-                BankingService.viewCustInfo();
+                ConsoleUtils.comingSoon();
+                // BankingService.viewCustInfo();
                 break;
             case 7:
                 ConsoleUtils.clearScreen();
-                BankingService.transHistory();
+                ConsoleUtils.comingSoon();
+                // BankingService.transHistory();
                 break;
             case 0:
                 ConsoleUtils.clearScreen();
