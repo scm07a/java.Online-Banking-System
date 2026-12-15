@@ -8,8 +8,9 @@ public class CheckingAccount extends Account {
     private static final int MIN_LIMIT = 0;
     private static final int MIN_DEP_LIM = 1;
     private static final int MIN_WITH_LIM = 1;
+    private int count=0;
 
-    public CheckingAccount() {super();}
+    public CheckingAccount() {super(); count++;}
 
     public void deposit(double val){
         if((getBalance()+val)>MAX_LIMIT){
@@ -28,6 +29,8 @@ public class CheckingAccount extends Account {
             return;
         }
         setBalance(val+getBalance());
+        IO.println("Deposit Successful!");
+        ConsoleUtils.enterContinue();
     }
 
     public void withdraw(double val){
@@ -47,5 +50,11 @@ public class CheckingAccount extends Account {
             return;
         }
         setBalance(getBalance()-val);
+        IO.println("Withdraw Successful!");
+        ConsoleUtils.enterContinue();
+    }
+
+    public String toString(){
+        return count+" Checking Account(s)";
     }
 }

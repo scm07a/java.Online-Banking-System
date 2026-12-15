@@ -14,4 +14,5 @@ public abstract class Account{
     public int getAccID() {return id;}
     public abstract void deposit(double val);
     public abstract void withdraw(double val);
+    public abstract String toString();
 }

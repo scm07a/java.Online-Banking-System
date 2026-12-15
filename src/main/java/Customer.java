@@ -27,7 +27,35 @@ public class Customer {
     public void createSavingsAcc(){
         accounts.add(new SavingsAccount());
     }
+
     public int getCustomerID(){
         return id;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public Account getAccount(int target){
+        int left =0, right = accounts.size();
+        while(left<=right){
+            int mid = left+(right-left)/2;
+            Account current = accounts.get(mid);
+            if (target==current.getAccID()) return current;
+            else if(target>current.getAccID()) left=mid+1;
+            else right = mid-1;
+        }
+        return null;
+    }
+
+    public void viewAccs(){
+        for (Account a: accounts){
+            IO.println();
+            IO.println(a);
+        }
     }
 }

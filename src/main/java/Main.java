@@ -8,7 +8,8 @@ void main() throws InterruptedException{
         IO.println("        1.Create New Customer.       2.Create Bank Account.");
         IO.println("        3.Deposit.                   4.Withdraw.");
         IO.println("        5.View Accounts.             6.View Customer Information.");
-        IO.println("        7.View Transaction History.  0.Exit.");
+        IO.println("        7.View Transaction History.  8.Edit Customer Name.");
+        IO.println("                              0.Exit");
         int choice;
         try {
             choice = Integer.parseInt(IO.readln("Choice: "));
@@ -27,18 +28,15 @@ void main() throws InterruptedException{
                 break;
             case 3:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.customerDeposit();
+                BankingService.customerDeposit();
                 break;
             case 4:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.customerWithdraw();
+                BankingService.customerWithdraw();
                 break;
             case 5:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.viewAccs();
+                BankingService.viewCustomerAccounts();
                 break;
             case 6:
                 ConsoleUtils.clearScreen();
@@ -49,6 +47,10 @@ void main() throws InterruptedException{
                 ConsoleUtils.clearScreen();
                 ConsoleUtils.comingSoon();
                 // BankingService.transHistory();
+                break;
+            case 8:
+                ConsoleUtils.clearScreen();
+                BankingService.editName();
                 break;
             case 0:
                 ConsoleUtils.clearScreen();

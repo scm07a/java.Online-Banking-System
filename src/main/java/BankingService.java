@@ -1,4 +1,6 @@
 import java.util.Vector;
+import accounts.*;
+import utils.ConsoleUtils;
 
 public class BankingService {
     private static Vector<Customer> customers = new Vector<>();
@@ -6,25 +8,17 @@ public class BankingService {
     public static void createCustomer(){
         String name = IO.readln("Enter Customer Name: ").trim();
         customers.add(new Customer(name));
+        IO.println("Customer Created Successfully");
+        ConsoleUtils.enterContinue();
     }
+
     public static void createAccount(){
-        int target = 0;
         while (true){
-            try{
-                target = Integer.parseInt(IO.readln("Enter Customer ID: "));
-            }
-            catch(NumberFormatException e){
-                IO.println("Invalid ID Try Again");
-                continue;
-            }
-
-            Customer found = findCustomer(target);
-
-            if(found==null){
+            Customer customer = getCustomer();
+            if(customer==null){
                 IO.println("The Customer Doesn't Exist");
                 return;
             }
-
             IO.println("1. Checking Account.       2.Savings Account.");
             int choice;
             try{
@@ -34,10 +28,10 @@ public class BankingService {
 
             switch (choice){
                 case 1:
-                    found.createCheckingAcc();
+                    customer.createCheckingAcc();
                     break;
                 case 2:
-                    found.createSavingsAcc();
+                    customer.createSavingsAcc();
                     break;
                 default:
                     IO.println("Invalid Choice Try Again");
@@ -48,14 +42,197 @@ public class BankingService {
     }
 
     public static void customerDeposit(){
+        while (true){
+            Customer customer = getCustomer();
 
+            if(customer==null){
+                IO.println("The Customer Doesn't Exist");
+                return;
+            }
+
+            IO.println("1.Checking Account.         2.Savings Account.");
+            int choice;
+
+            try{
+                choice=Integer.parseInt(IO.readln("Which Account Do You Want To Deposit Into? : "));
+            } catch (NumberFormatException e){
+                IO.println("Invalid Input");
+                continue;
+            }
+
+            switch (choice){
+                case 1:{
+                        int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                        Account account = customer.getAccount(target);
+                        if (account==null){
+                            IO.println("Account Not Found");
+                            continue;
+                        }
+                        if (!(account instanceof SavingsAccount)){
+                            IO.println("This isn't a savings account...");
+                            continue;
+                        }
+                        int amount=0;
+                        try{
+                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        }catch (NumberFormatException e){
+                            IO.println("Invalid Input Try Again");
+                            continue;
+                        }
+                        account.deposit(amount);
+                        break;
+                }
+                case 2:{
+                    int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                        Account account = customer.getAccount(target);
+                        if (account==null){
+                            IO.println("Account Not Found");
+                            return;
+                        }
+                        if(!(account instanceof CheckingAccount)){
+                            IO.println("This isn't a checking account...");
+                            continue;
+                        }
+                        int amount=0;
+                        try{
+                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        }catch (NumberFormatException e){
+                            IO.println("Invalid Input Try Again");
+                            continue;
+                        }
+                        account.deposit(amount);
+                        break;
+                }
+            }
+            break;
+        }
     }
 
+    public static void customerWithdraw(){
+        while (true){
+            Customer customer = getCustomer();
+            
+            if(customer==null){
+                IO.println("The Customer Doesn't Exist");
+                return;
+            }
+
+            IO.println("1.Checking Account.         2.Savings Account.");
+            int choice;
+
+            try{
+                choice=Integer.parseInt(IO.readln("Which Account Do You Want To Withdraw From? : "));
+            } catch (NumberFormatException e){
+                IO.println("Invalid Input");
+                continue;
+            }
+
+            switch (choice){
+                case 1:{
+                        int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                        Account account = customer.getAccount(target);
+                        if (account==null){
+                            IO.println("Account Not Found");
+                            continue;
+                        }
+                        if (!(account instanceof SavingsAccount)){
+                            IO.println("This isn't a savings account...");
+                            continue;
+                        }
+                        int amount=0;
+                        try{
+                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        }catch (NumberFormatException e){
+                            IO.println("Invalid Input Try Again");
+                            continue;
+                        }
+                        account.withdraw(amount);
+                        break;
+                }
+                case 2:{
+                    int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                        Account account = customer.getAccount(target);
+                        if (account==null){
+                            IO.println("Account Not Found");
+                            return;
+                        }
+                        if(!(account instanceof CheckingAccount)){
+                            IO.println("This isn't a checking account...");
+                            continue;
+                        }
+                        int amount=0;
+                        try{
+                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        }catch (NumberFormatException e){
+                            IO.println("Invalid Input Try Again");
+                            continue;
+                        }
+                        account.withdraw(amount);
+                        break;
+                }
+            }
+            break;
+        }
+    }
+
+    public static void viewCustomerAccounts(){
+        while (true){
+            Customer customer = getCustomer();
+            if (customer == null){
+                IO.println("Customer Doesn't Exist");
+                continue;
+            }
+            customer.viewAccs();
+            ConsoleUtils.enterContinue();
+            break;
+        }
+    }
+
+    public static void viewCustomerInfo(){
+        while (true){
+            Customer customer = getCustomer();
+            if (customer == null){
+                IO.println("Customer Doesn't Exist");
+                continue;
+            }
+            IO.println();
+            IO.println("Name: "+customer.getName());
+            
+        }
+    }
+
+    public static void editName(){
+        Customer customer = getCustomer();
+        IO.println("Previous Name: "+ customer.getName());
+        String name = IO.readln("Enter New Name: ");
+        customer.setName(name);
+    }
+
+    private static Customer getCustomer(){
+        int id = 0;
+        Customer customer;
+        while (true){
+            try{
+                id = Integer.parseInt(IO.readln("Enter Customer ID: "));
+            }
+            catch(NumberFormatException e){
+                IO.println("Invalid ID Try Again");
+                continue;
+            }
+
+            customer = findCustomer(id);
+            if(customer==null){
+                return null;
+            }
+            break;
+        }
+        return customer;
+    }
     public static boolean checkExit(){
         while (true){
         String choice = IO.readln("Are You Sure You Want To Exit? (Y/n): ").strip().trim().toLowerCase();
-        if(choice.contains("y")) return true;
-        else if(choice.contains("n")) return false;
+        if(choice.equals("y")) return true;
+        else if(choice.equals("n")) return false;
         else{
             IO.println("Invalid Choice Try Again");
         }
