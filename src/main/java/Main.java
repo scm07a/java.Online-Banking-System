@@ -22,18 +22,17 @@ void main() throws InterruptedException {
                 break;
             case 2:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.createAccount();
+                BankingService.createAccount();
                 break;
             case 3:
                 ConsoleUtils.clearScreen();
                 ConsoleUtils.comingSoon();
-                // BankingService.deposit_cust();
+                // BankingService.customerDeposit();
                 break;
             case 4:
                 ConsoleUtils.clearScreen();
                 ConsoleUtils.comingSoon();
-                // BankingService.withdraw_cust();
+                // BankingService.customerWithdraw();
                 break;
             case 5:
                 ConsoleUtils.clearScreen();
@@ -43,7 +42,7 @@ void main() throws InterruptedException {
             case 6:
                 ConsoleUtils.clearScreen();
                 ConsoleUtils.comingSoon();
-                // BankingService.viewCustInfo();
+                // BankingService.viewCustomerInfo();
                 break;
             case 7:
                 ConsoleUtils.clearScreen();
@@ -52,7 +51,7 @@ void main() throws InterruptedException {
                 break;
             case 0:
                 ConsoleUtils.clearScreen();
-                // if (BankingService.checkExit()) isRunning = false;
+                if (BankingService.checkExit()) isRunning = false;
                 isRunning = false;
                 break;
             default:

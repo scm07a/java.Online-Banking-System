@@ -2,12 +2,11 @@ package accounts;
 import utils.ConsoleUtils;
 
 public class CheckingAccount extends Account {
-    //Egp Currency
-    private long MAX_LIMIT = 10_000_000L;
+    private static final long MAX_LIMIT = 10_000_000L;
     private static final long MAX_WITH_LIM = 500_000L;
     private static final long MAX_DEP_LIM = 500_000L;
     private static final int MIN_LIMIT = 0;
-    private int MIN_DEP_LIM = 1;
+    private static final int MIN_DEP_LIM = 1;
     private static final int MIN_WITH_LIM = 1;
 
     public CheckingAccount() {super();}

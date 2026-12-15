@@ -3,7 +3,6 @@ package accounts;
 import utils.ConsoleUtils;
 
 public class SavingsAccount extends Account {
-    // Egp Currency
     private static final long maxlimit = 1_000_000L;
     private static final long max_dep_lim = 100_000L;
     private static final long max_with_lim = 100_000L;
