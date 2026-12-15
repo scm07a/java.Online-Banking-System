@@ -7,5 +7,14 @@ public class BankingService {
         String name = IO.readln("Enter Customer Name: ").trim();
         customers.add(new Customer(name));
     }
-    
+    public static void createAccount(){
+        try{
+            int target = Integer.parseInt(IO.readln("Enter Customer ID: ");)
+        }
+        catch(NumberFormatException e){
+            IO.println("Invalid ID Try Again");
+            return;
+        }
+
+    }
 }

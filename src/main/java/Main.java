@@ -1,5 +1,5 @@
 import utils.ConsoleUtils;
-void main() {
+void main() throws InterruptedException {
     boolean isRunning = true;
     while (isRunning) {
         ConsoleUtils.clearScreen();
@@ -9,10 +9,8 @@ void main() {
         IO.println("        3.Deposit.                   4.Withdraw.");
         IO.println("        5.View Accounts.             6.View Customer Information.");
         IO.println("        7.View Transaction History.  0.Exit.");
-        String buff = IO.readln("Choice: ");
-        int choice;
         try {
-            choice = Integer.parseInt(buff);
+            int choice = Integer.parseInt(IO.readln("Choice: "));
         } catch (NumberFormatException e) {
             IO.println("Invalid syntax, try again");
             continue;
