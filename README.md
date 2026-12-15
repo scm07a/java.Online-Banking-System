@@ -1,47 +1,62 @@
 # Online Banking System
 
-A console-based banking application built with Java 25 and Apache Maven. This project was developed as an object-oriented programming project to practise classes, inheritance, abstraction, encapsulation, polymorphism, collections, and input validation.
+A console-based banking application built with **Java 25** and **Apache Maven**. Developed as an Object-Oriented Programming project to practise interface-based design, abstraction, inheritance, encapsulation, polymorphism, collections, and input validation.
 
-> **Note:** This is an educational simulation. It does not connect to real banking services, and customer/account data is stored in memory only. Data is reset when the application exits.
+> **Educational project only:** This application is a banking simulation. It does not connect to real financial institutions, and it is not intended for handling real money. Customer, account, and transaction data are held in memory and are lost when the application exits.
 
 ## Features
 
-- Create customers and assign each customer a unique ID.
-- Open checking and savings accounts for customers.
-- Deposit and withdraw money subject to account-specific limits.
-- View a customer's accounts and account details.
-- View customer information, including account count and total balance.
-- View recorded transaction history.
-- Edit a customer's name.
-- Validate menu choices and handle invalid numeric input.
+- Create customers with automatically assigned unique IDs.
+- Create checking and savings accounts for each customer.
+- Deposit and withdraw funds with account-specific limits.
+- View all accounts belonging to a customer.
+- View customer details, account count, and combined account balance.
+- View the transaction history of an individual account.
+- Edit customer names.
+- Validate numeric input and handle invalid menu entries.
+- Confirm before exiting the application.
 
 ## Account Rules
 
-The application uses the following limits:
+The application enforces the following example limits:
 
-| Rule | Checking Account | Savings Account |
+| Rule | Checking | Savings |
 |---|---:|---:|
 | Maximum account balance | 10,000,000 EGP | 1,000,000 EGP |
 | Maximum deposit per transaction | 500,000 EGP | 100,000 EGP |
 | Maximum withdrawal per transaction | 500,000 EGP | 100,000 EGP |
 | Minimum deposit | 1 EGP | 1 EGP |
 | Minimum withdrawal | 1 EGP | 1 EGP |
-| Minimum remaining balance | 0 EGP | 500 EGP |
+| Minimum balance after withdrawal | 0 EGP | 500 EGP |
 
-These are example rules defined for this project, not actual banking policies.
+New accounts start with a balance of 0 EGP. A savings account can receive deposits from that starting balance, but a withdrawal is only allowed when at least 500 EGP remains afterward.
+
+These limits are project-defined rules and do not represent real banking policies.
 
 ## Requirements
 
 - **JDK 25**
-- **Apache Maven 3.10.3 or newer**
+- **Apache Maven**
 
-The project uses Java 25's compact source-file feature for its entry point, so it must be built and run with JDK 25.
+The application uses Java 25's compact source-file feature for its entry point. Make sure Maven is using JDK 25 when building the project.
+
+Check your installed versions:
+
+```bash
+java -version
+mvn -version
+```
 
 ## Build and Run
 
-Clone the repository and open a terminal in the project directory.
+Clone the repository:
 
-Build the application:
+```bash
+git clone https://github.com/scm07a/java.Online-Banking-System.git
+cd java.Online-Banking-System
+```
+
+Build the project:
 
 ```bash
 mvn clean package
@@ -55,49 +70,58 @@ java -jar target/online-banking-system-1.0-SNAPSHOT.jar
 
 ## Main Menu
 
-Once the application starts, use the numbered menu to access its features:
-
-| Option | Action |
+| Option | Operation |
 |---:|---|
 | 1 | Create a new customer |
-| 2 | Create a bank account |
-| 3 | Deposit |
-| 4 | Withdraw |
-| 5 | View accounts |
+| 2 | Create a checking or savings account |
+| 3 | Deposit funds |
+| 4 | Withdraw funds |
+| 5 | View a customer's accounts |
 | 6 | View customer information |
-| 7 | View transaction history |
-| 8 | Edit customer name |
-| 0 | Exit |
+| 7 | View an account's transaction history |
+| 8 | Edit a customer's name |
+| 0 | Exit the application |
 
 ## Project Structure
 
 ```text
 src/
 └── main/
-    └── java/
-        ├── Main.java
-        ├── BankingService.java
-        ├── Customer.java
-        ├── accounts/
-        │   ├── Account.java
-        │   ├── CheckingAccount.java
-        │   ├── SavingsAccount.java
-        │   └── Transaction.java
-        └── utils/
-            └── ConsoleUtils.java
+    ├── java/
+    │   ├── Main.java
+    │   ├── BankingService.java
+    │   ├── Customer.java
+    │   ├── accounts/
+    │   │   ├── Account.java
+    │   │   ├── AbstractAccount.java
+    │   │   ├── CheckingAccount.java
+    │   │   ├── SavingsAccount.java
+    │   │   └── Transaction.java
+    │   └── utils/
+    │       └── ConsoleUtils.java
+    └── resources/
+        └── save.data
 pom.xml
 ```
 
-### OOP Design
+## OOP Design
 
-- **Account** is an abstract base class that defines the common account structure and deposit/withdraw operations.
-- **CheckingAccount** and **SavingsAccount** extend `Account` and implement their own transaction constraints.
-- **Customer** manages a customer's accounts and provides customer-related information.
-- **Transaction** represents a recorded account transaction.
-- **BankingService** handles customer and account operations.
-- **ConsoleUtils** contains reusable console utilities.
+The account model separates the public contract from the shared implementation:
 
-## Limitations
+- **`Account`** — an interface defining the operations and information exposed by every account, including deposits, withdrawals, balance, ID, and transaction history.
+- **`AbstractAccount`** — a package-private abstract base class that provides shared account state and functionality, including the balance, unique account ID, and transaction collection.
+- **`CheckingAccount`** — extends `AbstractAccount` and implements `Account`, applying checking-account limits.
+- **`SavingsAccount`** — extends `AbstractAccount` and implements `Account`, applying savings-account limits.
+- **`Customer`** — stores a customer's accounts and provides customer information, account lookup, and total-balance calculations.
+- **`Transaction`** — represents a successful deposit or withdrawal, recording its ID, account ID, type, amount, and resulting balance.
+- **`BankingService`** — coordinates customer creation, account operations, lookups, and transaction-history display.
+- **`ConsoleUtils`** — contains reusable console helpers.
 
-- Data is not persisted; all customers, accounts, and transactions exist only while the application is running.
-- This project is intended for learning and demonstration, not real-world financial use.
+The use of the `Account` interface allows the customer and banking-service code to work with accounts through a common type, while each concrete account applies its own rules.
+
+## Current Limitations
+
+- Data is stored in memory; there is currently no implemented file or database persistence.
+- The application is a command-line program; it does not include a graphical interface.
+- Monetary values currently use Java `double`, which is not ideal for exact financial calculations.
+- This project is intended for OOP practice and demonstration, not production banking use.
