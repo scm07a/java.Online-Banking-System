@@ -44,8 +44,7 @@ void main() throws InterruptedException{
                 break;
             case 7:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.transHistory();
+                BankingService.transHistory();
                 break;
             case 8:
                 ConsoleUtils.clearScreen();

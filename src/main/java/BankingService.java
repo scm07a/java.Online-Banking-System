@@ -203,7 +203,34 @@ public class BankingService {
             IO.println("Total Balance: "+customer.getTotalBalance()+" EGP");
             IO.println("All Accounts:- ");
             customer.viewAccs();
+            break;
         }
+    }
+
+    public static void transHistory(){
+            while (true){
+            Customer customer = getCustomer();
+            if (customer==null){
+                IO.println("Customer doesn't Exist");
+                continue;
+            }
+            int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+            Account account = customer.getAccount(target);
+            if (account==null){
+                IO.println("Account doesn't exist");
+                continue;
+            }
+            Vector <Transaction> transactions = account.getTransactions();
+            IO.println("====== Transaction History ======");
+            for (Transaction transaction : transactions){
+                IO.println();
+                IO.println("Transaction #: "+transaction.getID());
+                IO.println("Account #: "+transaction.getaccID());
+                IO.println("Transaction Type: "+transaction.getType());
+                IO.println("Amount: "+transaction.getAmount()+" EGP");
+                IO.println("Post Balance: "+ transaction.getPostBalance()+ " EGP");
+            }
+    }
     }
 
     public static void editName(){

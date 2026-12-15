@@ -29,6 +29,7 @@ public class CheckingAccount extends Account {
             return;
         }
         setBalance(val+getBalance());
+        transactions.add(new Transaction("Deposit",val,getAccID(),getBalance()));
         IO.println("Deposit Successful!");
         ConsoleUtils.enterContinue();
     }
@@ -50,6 +51,7 @@ public class CheckingAccount extends Account {
             return;
         }
         setBalance(getBalance()-val);
+        transactions.add(new Transaction("Withdrawal", val, getAccID(), getBalance()));
         IO.println("Withdraw Successful!");
         ConsoleUtils.enterContinue();
     }
