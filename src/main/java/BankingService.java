@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Vector;
 import accounts.*;
 import utils.ConsoleUtils;
@@ -5,14 +6,14 @@ import utils.ConsoleUtils;
 public class BankingService {
     private static Vector<Customer> customers = new Vector<>();
 
-    public static void createCustomer(){
+    public static void createCustomer() throws InterruptedException{
         String name = IO.readln("Enter Customer Name: ").trim();
         customers.add(new Customer(name));
         IO.println("Customer Created Successfully");
-        ConsoleUtils.enterContinue();
+        Thread.sleep(1000);
     }
 
-    public static void createAccount(){
+    public static void createAccount() throws InterruptedException{
         while (true){
             Customer customer = getCustomer();
             if(customer==null){
@@ -29,9 +30,13 @@ public class BankingService {
             switch (choice){
                 case 1:
                     customer.createCheckingAcc();
+                    IO.println("Checking Account Created Successfully...");
+                    Thread.sleep(1000);
                     break;
                 case 2:
                     customer.createSavingsAcc();
+                    IO.println("Savings Account Created Successfully...");
+                    Thread.sleep(1000);
                     break;
                 default:
                     IO.println("Invalid Choice Try Again");
@@ -41,7 +46,7 @@ public class BankingService {
         }
     }
 
-    public static void customerDeposit(){
+    public static void customerDeposit() throws InterruptedException{
         while (true){
             Customer customer = getCustomer();
 
@@ -72,11 +77,11 @@ public class BankingService {
                         Account account = customer.getAccount(target);
                         if (account==null){
                             IO.println("Account Not Found");
-                            continue;
+                            return;
                         }
                         if (!(account instanceof CheckingAccount)){
                             IO.println("This isn't a checking account...");
-                            continue;
+                            return;
                         }
                         double amount=0;
                         try{
@@ -103,7 +108,7 @@ public class BankingService {
                         }
                         if(!(account instanceof SavingsAccount)){
                             IO.println("This isn't a savings account...");
-                            continue;
+                            return ;
                         }
                         double amount=0;
                         try{
@@ -115,12 +120,16 @@ public class BankingService {
                         account.deposit(amount);
                         break;
                 }
+                case 3: 
+                    IO.println("Invalid Input...");
+                    Thread.sleep(1000);
+                    return;
             }
             break;
         }
     }
 
-    public static void customerWithdraw(){
+    public static void customerWithdraw()throws InterruptedException{
         while (true){
             Customer customer = getCustomer();
             
@@ -155,7 +164,7 @@ public class BankingService {
                         }
                         if (!(account instanceof CheckingAccount)){
                             IO.println("This isn't a checking account...");
-                            continue;
+                            return;
                         }
                         double amount=0;
                         try{
@@ -182,7 +191,7 @@ public class BankingService {
                         }
                         if(!(account instanceof SavingsAccount)){
                             IO.println("This isn't a savings account...");
-                            continue;
+                            return;
                         }
                         double amount=0;
                         try{
@@ -194,6 +203,10 @@ public class BankingService {
                         account.withdraw(amount);
                         break;
                 }
+                case 3: 
+                    IO.println("Invalid Input...");
+                    Thread.sleep(1000);
+                    return;
             }
             break;
         }
@@ -251,7 +264,7 @@ public class BankingService {
                 IO.println("Account doesn't exist");
                 return;
             }
-            Vector <Transaction> transactions = account.getTransactions();
+            List <Transaction> transactions = account.getTransactions();
             IO.println("====== Transaction History ======");
             for (Transaction transaction : transactions){
                 IO.println();

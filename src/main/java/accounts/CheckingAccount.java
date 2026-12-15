@@ -1,7 +1,9 @@
 package accounts;
+import java.io.Console;
+
 import utils.ConsoleUtils;
 
-public class CheckingAccount extends Account {
+public class CheckingAccount extends AbstractAccount implements Account {
     private static final long MAX_LIMIT = 10_000_000L;
     private static final long MAX_WITH_LIM = 500_000L;
     private static final long MAX_DEP_LIM = 500_000L;
@@ -15,6 +17,11 @@ public class CheckingAccount extends Account {
     public void deposit(double val){
         if((getBalance()+val)>MAX_LIMIT){
             IO.println("You've reached the max limit (10M EGP) in your account");
+            ConsoleUtils.enterContinue();
+            return;
+        }
+        if(Double.isNaN(val)){
+            IO.println("Enter A Valid Number...");
             ConsoleUtils.enterContinue();
             return;
         }
@@ -40,6 +47,11 @@ public class CheckingAccount extends Account {
             ConsoleUtils.enterContinue();
             return;
         }
+        if(Double.isNaN(val)){
+            IO.println("Enter A Valid Number...");
+            ConsoleUtils.enterContinue();
+            return;
+        }
         if((getBalance()-val)<MIN_LIMIT){
             IO.println("Insufficent funds in the account");
             ConsoleUtils.enterContinue();
@@ -61,3 +73,4 @@ public class CheckingAccount extends Account {
                 "\nBalance: "+getBalance()+" EGP";
     }
 }
+

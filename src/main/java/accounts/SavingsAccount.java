@@ -2,7 +2,7 @@ package accounts;
 
 import utils.ConsoleUtils;
 
-public class SavingsAccount extends Account {
+public class SavingsAccount extends AbstractAccount implements Account {
     private static final long MAX_LIMIT = 1_000_000L;
     private static final long MAX_DEP_LIM = 100_000L;
     private static final long MAX_WITH_LIM = 100_000L;
@@ -16,6 +16,11 @@ public class SavingsAccount extends Account {
     public void deposit(double val){
         if((getBalance()+val)>MAX_LIMIT){
             IO.println("You've reached the max limit (1M EGP) in your account");
+            ConsoleUtils.enterContinue();
+            return;
+        }
+        if(Double.isNaN(val)){
+            IO.println("Enter A Valid Number...");
             ConsoleUtils.enterContinue();
             return;
         }
@@ -36,6 +41,11 @@ public class SavingsAccount extends Account {
     }
 
     public void withdraw(double val){
+        if(Double.isNaN(val)){
+            IO.println("Enter A Valid Number...");
+            ConsoleUtils.enterContinue();
+            return;
+        }
         if (val>MAX_WITH_LIM){
             IO.println("Maximum Limit Per Withdrawal is 100K EGP");
             ConsoleUtils.enterContinue();
@@ -62,3 +72,4 @@ public class SavingsAccount extends Account {
                 "\nBalance: "+getBalance()+" EGP";
     }
 }
+
