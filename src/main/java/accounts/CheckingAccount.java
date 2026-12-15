@@ -47,5 +47,6 @@ public class CheckingAccount extends Account {
             ConsoleUtils.enterContinue();
             return;
         }
+        setBalance(getBalance()-val);
     }
 }
