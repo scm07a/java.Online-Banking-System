@@ -62,19 +62,25 @@ public class BankingService {
 
             switch (choice){
                 case 1:{
-                        int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    int target=0;
+                    try{
+                        target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    }catch (NumberFormatException e){
+                        IO.println("Invalid Input Try Again...");
+                        continue;
+                    }
                         Account account = customer.getAccount(target);
                         if (account==null){
                             IO.println("Account Not Found");
                             continue;
                         }
-                        if (!(account instanceof SavingsAccount)){
-                            IO.println("This isn't a savings account...");
+                        if (!(account instanceof CheckingAccount)){
+                            IO.println("This isn't a checking account...");
                             continue;
                         }
-                        int amount=0;
+                        double amount=0;
                         try{
-                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        amount = Double.parseDouble(IO.readln("Enter The Amount: "));
                         }catch (NumberFormatException e){
                             IO.println("Invalid Input Try Again");
                             continue;
@@ -83,19 +89,25 @@ public class BankingService {
                         break;
                 }
                 case 2:{
-                    int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    int target = 0;
+                    try{
+                        target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    }catch (NumberFormatException e){
+                        IO.println("Invalid Input Try Again...");
+                        continue;
+                    }
                         Account account = customer.getAccount(target);
                         if (account==null){
                             IO.println("Account Not Found");
                             return;
                         }
-                        if(!(account instanceof CheckingAccount)){
-                            IO.println("This isn't a checking account...");
+                        if(!(account instanceof SavingsAccount)){
+                            IO.println("This isn't a savings account...");
                             continue;
                         }
-                        int amount=0;
+                        double amount=0;
                         try{
-                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        amount = Double.parseDouble(IO.readln("Enter The Amount: "));
                         }catch (NumberFormatException e){
                             IO.println("Invalid Input Try Again");
                             continue;
@@ -129,19 +141,25 @@ public class BankingService {
 
             switch (choice){
                 case 1:{
-                        int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                        int target =0;
+                        try{
+                        target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    }catch (NumberFormatException e){
+                        IO.println("Invalid Input Try Again...");
+                        continue;
+                    }
                         Account account = customer.getAccount(target);
                         if (account==null){
                             IO.println("Account Not Found");
+                            return;
+                        }
+                        if (!(account instanceof CheckingAccount)){
+                            IO.println("This isn't a checking account...");
                             continue;
                         }
-                        if (!(account instanceof SavingsAccount)){
-                            IO.println("This isn't a savings account...");
-                            continue;
-                        }
-                        int amount=0;
+                        double amount=0;
                         try{
-                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        amount = Double.parseDouble(IO.readln("Enter The Amount: "));
                         }catch (NumberFormatException e){
                             IO.println("Invalid Input Try Again");
                             continue;
@@ -150,19 +168,25 @@ public class BankingService {
                         break;
                 }
                 case 2:{
-                    int target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    int target = 0;
+                    try{
+                        target = Integer.parseInt(IO.readln("Enter Account ID: "));
+                    }catch (NumberFormatException e){
+                        IO.println("Invalid Input Try Again...");
+                        continue;
+                    }
                         Account account = customer.getAccount(target);
                         if (account==null){
                             IO.println("Account Not Found");
                             return;
                         }
-                        if(!(account instanceof CheckingAccount)){
-                            IO.println("This isn't a checking account...");
+                        if(!(account instanceof SavingsAccount)){
+                            IO.println("This isn't a savings account...");
                             continue;
                         }
-                        int amount=0;
+                        double amount=0;
                         try{
-                        amount = Integer.parseInt(IO.readln("Enter The Amount: "));
+                        amount = Double.parseDouble(IO.readln("Enter The Amount: "));
                         }catch (NumberFormatException e){
                             IO.println("Invalid Input Try Again");
                             continue;
@@ -180,7 +204,7 @@ public class BankingService {
             Customer customer = getCustomer();
             if (customer == null){
                 IO.println("Customer Doesn't Exist");
-                continue;
+                return;
             }
             customer.viewAccs();
             ConsoleUtils.enterContinue();
@@ -193,7 +217,7 @@ public class BankingService {
             Customer customer = getCustomer();
             if (customer == null){
                 IO.println("Customer Doesn't Exist");
-                continue;
+                return;
             }
             IO.println("====== Customer Information ======");
             IO.println();
@@ -203,6 +227,7 @@ public class BankingService {
             IO.println("Total Balance: "+customer.getTotalBalance()+" EGP");
             IO.println("All Accounts:- ");
             customer.viewAccs();
+            ConsoleUtils.enterContinue();
             break;
         }
     }
@@ -212,13 +237,19 @@ public class BankingService {
             Customer customer = getCustomer();
             if (customer==null){
                 IO.println("Customer doesn't Exist");
+                return;
+            }
+            int target=0;
+            try{
+            target = Integer.parseInt(IO.readln("Enter Account ID: "));
+            }catch(NumberFormatException e){
+                IO.println("Invalid Input Try Again");
                 continue;
             }
-            int target = Integer.parseInt(IO.readln("Enter Account ID: "));
             Account account = customer.getAccount(target);
             if (account==null){
                 IO.println("Account doesn't exist");
-                continue;
+                return;
             }
             Vector <Transaction> transactions = account.getTransactions();
             IO.println("====== Transaction History ======");
@@ -230,14 +261,22 @@ public class BankingService {
                 IO.println("Amount: "+transaction.getAmount()+" EGP");
                 IO.println("Post Balance: "+ transaction.getPostBalance()+ " EGP");
             }
+            ConsoleUtils.enterContinue();
+            break;
     }
     }
 
-    public static void editName(){
+    public static void editName() throws InterruptedException{
         Customer customer = getCustomer();
+        if (customer==null){
+                IO.println("Customer doesn't Exist");
+                return;
+            }
         IO.println("Previous Name: "+ customer.getName());
-        String name = IO.readln("Enter New Name: ");
+        String name = IO.readln("Enter New Name: ").trim();
         customer.setName(name);
+        IO.println("Name changed successfully!");
+        Thread.sleep(1000);
     }
 
     private static Customer getCustomer(){

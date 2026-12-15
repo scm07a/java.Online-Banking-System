@@ -41,7 +41,7 @@ public class Customer {
     }
 
     public Account getAccount(int target){
-        int left =0, right = accounts.size();
+        int left =0, right = accounts.size()-1;
         while(left<=right){
             int mid = left+(right-left)/2;
             Account current = accounts.get(mid);
