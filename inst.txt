@@ -1,2 +1,0 @@
-Banking Application: Design a banking system with classes for accounts, customers, and transactions. Utilize
-inheritance to model different account types and encapsulation to secure account information.
