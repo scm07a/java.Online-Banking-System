@@ -195,9 +195,14 @@ public class BankingService {
                 IO.println("Customer Doesn't Exist");
                 continue;
             }
+            IO.println("====== Customer Information ======");
             IO.println();
+            IO.println("ID: #"+customer.getCustomerID());
             IO.println("Name: "+customer.getName());
-            
+            IO.println("Number Of Accounts: "+customer.getAccCount());
+            IO.println("Total Balance: "+customer.getTotalBalance()+" EGP");
+            IO.println("All Accounts:- ");
+            customer.viewAccs();
         }
     }
 

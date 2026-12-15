@@ -40,8 +40,7 @@ void main() throws InterruptedException{
                 break;
             case 6:
                 ConsoleUtils.clearScreen();
-                ConsoleUtils.comingSoon();
-                // BankingService.viewCustomerInfo();
+                BankingService.viewCustomerInfo();
                 break;
             case 7:
                 ConsoleUtils.clearScreen();

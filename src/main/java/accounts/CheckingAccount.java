@@ -55,6 +55,7 @@ public class CheckingAccount extends Account {
     }
 
     public String toString(){
-        return count+" Checking Account(s)";
+        return "Checking Account #: "+getAccID()+
+                "\nBalance: "+getBalance()+" EGP";
     }
 }

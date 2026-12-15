@@ -52,6 +52,18 @@ public class Customer {
         return null;
     }
 
+    public int getAccCount(){
+        return accounts.size();
+    }
+
+    public double getTotalBalance(){
+        double total =0;
+        for (Account a:accounts){
+            total+=a.getBalance();
+        }
+        return total;
+    }
+
     public void viewAccs(){
         for (Account a: accounts){
             IO.println();
