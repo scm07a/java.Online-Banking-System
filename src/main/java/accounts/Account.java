@@ -1,9 +1,10 @@
 package accounts;
-
+import java.util.Vector;
 
 public abstract class Account{
     private double balance;
     private int id;
+    private Vector<Transaction> transactions = new Vector<>();
     private static int nextID=1;
     protected Account(){
         balance = 0;
